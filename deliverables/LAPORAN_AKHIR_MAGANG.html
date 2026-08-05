@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Akhir Magang — DigiAsisten Tanya KOMI</title>
+  <style>
+    :root {
+      --navy: #073b67;
+      --blue: #0877b9;
+      --cyan: #22b8e6;
+      --yellow: #ffc928;
+      --red: #b52234;
+      --ink: #152536;
+      --muted: #5d6d7d;
+      --line: #cbd8e3;
+      --soft: #eff6fb;
+    }
+    @page { size: A4; margin: 22mm 20mm 22mm 28mm; }
+    * { box-sizing: border-box; }
+    html { color: var(--ink); font-family: Arial, "Segoe UI", sans-serif; font-size: 11pt; }
+    body { margin: 0; background: white; line-height: 1.62; }
+    h1, h2, h3, h4 { color: var(--navy); line-height: 1.3; page-break-after: avoid; }
+    h1 { margin: 0 0 18px; border-bottom: 3px solid var(--blue); padding-bottom: 8px; font-size: 20pt; text-transform: uppercase; }
+    h2 { margin: 24px 0 10px; font-size: 15pt; }
+    h3 { margin: 18px 0 8px; font-size: 12.5pt; }
+    p { margin: 0 0 11px; text-align: justify; }
+    ul, ol { margin: 6px 0 12px 22px; padding: 0; }
+    li { margin: 3px 0; }
+    a { color: var(--blue); overflow-wrap: anywhere; }
+    code { border-radius: 4px; background: var(--soft); padding: 1px 4px; font-family: Consolas, monospace; font-size: 9.5pt; }
+    table { width: 100%; margin: 12px 0 18px; border-collapse: collapse; page-break-inside: avoid; font-size: 9.5pt; }
+    th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+    th { background: var(--navy); color: white; text-align: left; }
+    tr:nth-child(even) td { background: #f8fbfd; }
+    .page { break-before: page; }
+    .cover {
+      display: flex;
+      min-height: 245mm;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12mm 8mm 8mm;
+      text-align: center;
+    }
+    .cover::before { content: ""; width: 100%; height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--navy) 0 58%, var(--cyan) 58% 76%, var(--yellow) 76% 90%, var(--red) 90%); }
+    .cover-logo { width: 138mm; max-height: 52mm; object-fit: contain; }
+    .cover h1 { max-width: 165mm; margin: 10px auto; border: 0; color: var(--navy); font-size: 21pt; line-height: 1.45; }
+    .cover h2 { margin: 6px 0 0; color: var(--blue); font-size: 15pt; }
+    .cover-meta { width: 145mm; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .cover-meta p { margin: 3px 0; text-align: center; }
+    .fill { border-radius: 4px; background: #fff3bd; padding: 1px 4px; color: #644d00; font-weight: 700; }
+    .center { text-align: center; }
+    .right { text-align: right; }
+    .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22mm; margin-top: 20mm; text-align: center; }
+    .signature { min-height: 42mm; }
+    .signature p { text-align: center; }
+    .signature-name { margin-top: 27mm; border-bottom: 1px solid var(--ink); font-weight: 700; }
+    .toc { list-style: none; margin-left: 0; }
+    .toc li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted var(--line); padding: 4px 0; }
+    .toc strong { color: var(--navy); }
+    .abstract { border-left: 5px solid var(--blue); background: var(--soft); padding: 16px 18px; }
+    .abstract p:last-child { margin-bottom: 0; }
+    .callout { margin: 14px 0; border: 1px solid #bcd3e4; border-left: 5px solid var(--blue); border-radius: 7px; background: #f7fbfe; padding: 11px 13px; page-break-inside: avoid; }
+    .warning { border-left-color: var(--yellow); background: #fffaf0; }
+    .danger { border-left-color: var(--red); background: #fff7f8; }
+    .architecture { display: flex; align-items: stretch; justify-content: center; gap: 5px; margin: 18px 0; page-break-inside: avoid; }
+    .architecture .box { display: flex; min-height: 55px; flex: 1; align-items: center; justify-content: center; border: 1px solid #a9c5d9; border-radius: 7px; background: var(--soft); padding: 7px; color: var(--navy); font-size: 8.5pt; font-weight: 700; text-align: center; }
+    .architecture .arrow { display: flex; align-items: center; color: var(--blue); font-size: 15pt; }
+    figure { margin: 16px 0 20px; page-break-inside: avoid; }
+    figure img { display: block; width: 100%; max-height: 155mm; border: 1px solid var(--line); border-radius: 7px; object-fit: contain; }
+    figcaption { margin-top: 6px; color: var(--muted); font-size: 9pt; text-align: center; }
+    .figure-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .figure-two img { height: 92mm; object-fit: contain; }
+    .badge { display: inline-block; margin-right: 4px; border-radius: 999px; background: var(--soft); padding: 2px 7px; color: var(--navy); font-size: 8.5pt; font-weight: 700; }
+    .check { color: #147a4b; font-weight: 700; }
+    .small { color: var(--muted); font-size: 9pt; }
+    .appendix-title { background: var(--navy); color: white; padding: 10px 12px; }
+    .footer-note { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 8px; color: var(--muted); font-size: 8.5pt; text-align: center; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div style="width:100%">
+      <p class="center" style="font-weight:700;letter-spacing:.08em">LAPORAN AKHIR MAGANG</p>
+      <img class="cover-logo" src="../frontend/public/logo-komdigi-bblsdm-medan.jpeg" alt="Logo Komdigi dan BBLSDM Komdigi Medan">
+      <h1>Pengembangan DigiAsisten — Tanya KOMI sebagai Asisten AI Internal Berbasis RAG Lokal di BBLSDM Komdigi Medan</h1>
+      <h2>DigiAsisten · KOMI — Komdigi Intelligence</h2>
+    </div>
+    <div class="cover-meta">
+      <p>Disusun oleh:</p>
+      <p><strong class="fill">[ISI NAMA LENGKAP]</strong></p>
+      <p><span class="fill">[ISI NIM/NIS/NPM]</span></p>
+      <p><span class="fill">[ISI PROGRAM STUDI/JURUSAN]</span></p>
+    </div>
+    <div>
+      <p class="center"><strong class="fill">[ISI NAMA KAMPUS/SEKOLAH]</strong></p>
+      <p class="center">BALAI BESAR PENGEMBANGAN SUMBER DAYA MANUSIA<br>KOMUNIKASI DAN DIGITAL MEDAN</p>
+      <p class="center"><strong>2026</strong></p>
+    </div>
+  </section>
+
+  <section class="page">
+    <h1>Lembar Pengesahan</h1>
+    <p class="center"><strong>Laporan Akhir Magang</strong></p>
+    <p class="center">Pengembangan DigiAsisten — Tanya KOMI sebagai Asisten AI Internal Berbasis RAG Lokal di BBLSDM Komdigi Medan</p>
+    <table>
+      <tr><td>Nama</td><td><span class="fill">[ISI NAMA LENGKAP]</span></td></tr>
+      <tr><td>Nomor Identitas</td><td><span class="fill">[ISI NIM/NIS/NPM]</span></td></tr>
+      <tr><td>Program Studi/Jurusan</td><td><span class="fill">[ISI PROGRAM STUDI/JURUSAN]</span></td></tr>
+      <tr><td>Institusi Pendidikan</td><td><span class="fill">[ISI NAMA KAMPUS/SEKOLAH]</span></td></tr>
+      <tr><td>Tempat Magang</td><td>BBLSDM Komdigi Medan</td></tr>
+      <tr><td>Periode</td><td><span class="fill">[ISI PERIODE MAGANG]</span></td></tr>
+    </table>
+    <p class="center">Medan, <span class="fill">[ISI TANGGAL PENGESAHAN]</span></p>
+    <div class="signature-grid">
+      <div class="signature"><p>Pembimbing Lapangan</p><p class="signature-name"><span class="fill">[ISI NAMA]</span></p><p><span class="fill">[ISI NIP/JABATAN JIKA DIPERLUKAN]</span></p></div>
+      <div class="signature"><p>Dosen/Guru Pembimbing</p><p class="signature-name"><span class="fill">[ISI NAMA]</span></p><p><span class="fill">[ISI NIP/NIDN JIKA DIPERLUKAN]</span></p></div>
+    </div>
+    <div class="signature" style="width:50%;margin:10mm auto 0"><p>Mengetahui,<br><span class="fill">[ISI JABATAN PENANDATANGAN]</span></p><p class="signature-name"><span class="fill">[ISI NAMA]</span></p></div>
+  </section>
+
+  <section class="page">
+    <h1>Kata Pengantar</h1>
+    <p>Puji syukur penulis panjatkan kepada Tuhan Yang Maha Esa karena laporan akhir magang ini dapat diselesaikan. Laporan ini mendokumentasikan proses pengembangan <strong>DigiAsisten — Tanya KOMI</strong>, sebuah prototipe asisten kecerdasan buatan internal yang ditujukan untuk membantu pencarian informasi terkait BBLSDM Komdigi Medan secara lebih cepat, terarah, dan dapat diperiksa sumbernya.</p>
+    <p>Kegiatan magang memberikan kesempatan kepada penulis untuk mempelajari kebutuhan pengelolaan informasi organisasi, merancang aplikasi web, menerapkan pendekatan Retrieval-Augmented Generation (RAG), membangun pembatasan akses, serta menguji antarmuka pada perangkat desktop dan mobile. Proyek ini juga menjadi sarana untuk memahami bahwa implementasi kecerdasan buatan di lingkungan kerja tidak hanya berkaitan dengan model, tetapi juga kualitas sumber, keamanan, privasi, keterlacakan jawaban, dan kesiapan operasional.</p>
+    <p>Penulis menyampaikan terima kasih kepada pimpinan dan seluruh pegawai BBLSDM Komdigi Medan, pembimbing lapangan, dosen/guru pembimbing, serta pihak lain yang telah memberikan arahan dan dukungan selama pelaksanaan magang. Penulis menyadari bahwa laporan dan prototipe ini masih memiliki keterbatasan. Oleh karena itu, kritik dan saran sangat diharapkan untuk pengembangan berikutnya.</p>
+    <p class="right">Medan, <span class="fill">[ISI TANGGAL]</span><br><br><br><strong><span class="fill">[ISI NAMA LENGKAP]</span></strong></p>
+  </section>
+
+  <section class="page">
+    <h1>Abstrak</h1>
+    <div class="abstract">
+      <p>Informasi organisasi dapat tersebar pada halaman situs, regulasi, laporan, standar pelayanan, dokumen kerja, dan pengetahuan pegawai. Kondisi tersebut membuat pencarian manual membutuhkan waktu, sementara penggunaan model kecerdasan buatan umum berisiko menghasilkan jawaban yang tidak sesuai konteks atau tidak memiliki bukti. Proyek magang ini bertujuan membangun DigiAsisten dengan bot bernama KOMI (Komdigi Intelligence), yaitu aplikasi chat internal berbasis Retrieval-Augmented Generation yang membatasi jawaban pada informasi BBLSDM Komdigi Medan.</p>
+      <p>Sistem dikembangkan menggunakan React dan Vite pada frontend, FastAPI dan SQLAlchemy pada backend, SQLite sebagai penyimpanan lokal, serta Ollama untuk menjalankan Gemma 3 dan EmbeddingGemma tanpa biaya API. Fitur yang diimplementasikan mencakup chat streaming, riwayat percakapan, sitasi sumber, analisis gambar, dikte, percakapan suara, autentikasi berbasis undangan, role pegawai dan admin, administrasi dokumen, pengaturan akun, guardrail topik, dan audit aktivitas. Per 6 Agustus 2026, knowledge base lokal berisi 16 dokumen resmi aktif yang dibagi menjadi 90 potongan.</p>
+      <p>Hasil pengujian menunjukkan rangkaian 24 pengujian backend dan 4 skenario end-to-end frontend berhasil dijalankan. DigiAsisten telah mencapai tahap MVP lokal, namun masih memerlukan persetujuan tata kelola data, dokumen internal resmi, uji pengguna terbatas, HTTPS intranet, dan prosedur backup sebelum digunakan secara operasional. Sistem tidak menggantikan dokumen resmi; sistem membantu pengguna menemukan informasi dan rujukan secara lebih cepat.</p>
+      <p><strong>Kata kunci:</strong> kecerdasan buatan, RAG, knowledge base, Ollama, FastAPI, React, BBLSDM Komdigi Medan.</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <h1>Daftar Isi</h1>
+    <ul class="toc">
+      <li><strong>BAB I Pendahuluan</strong><span>Latar belakang, masalah, tujuan, manfaat, batasan</span></li>
+      <li><strong>BAB II Gambaran Umum dan Landasan Teori</strong><span>Organisasi, AI, LLM, RAG, embedding</span></li>
+      <li><strong>BAB III Metodologi Pelaksanaan</strong><span>Tahapan, kebutuhan, data, alat</span></li>
+      <li><strong>BAB IV Perancangan dan Implementasi</strong><span>Arsitektur, alur, fitur, keamanan</span></li>
+      <li><strong>BAB V Hasil dan Pembahasan</strong><span>Antarmuka, pengujian, manfaat, keterbatasan</span></li>
+      <li><strong>BAB VI Penutup</strong><span>Kesimpulan dan saran</span></li>
+      <li><strong>Daftar Pustaka</strong><span>Dokumen proyek dan sumber resmi</span></li>
+      <li><strong>Lampiran</strong><span>Skenario demo, checklist, struktur aplikasi</span></li>
+    </ul>
+    <div class="callout warning"><strong>Catatan penyuntingan:</strong> bagian berwarna kuning bertanda <span class="fill">[ISI ...]</span> harus dilengkapi sebelum laporan diserahkan. Sesuaikan format halaman, lembar pengesahan, dan sistematika dengan pedoman kampus/sekolah Anda.</div>
+  </section>
+
+  <section class="page">
+    <h1>BAB I — Pendahuluan</h1>
+    <h2>1.1 Latar Belakang</h2>
+    <p>Transformasi digital mendorong organisasi pemerintah untuk mengelola informasi secara cepat, tepat, aman, dan mudah ditelusuri. Pada lingkungan kerja, informasi penting dapat berada pada banyak tempat, seperti situs resmi, peraturan, laporan tahunan, laporan kinerja, standar pelayanan, dokumen prosedur, dan berkas dari unit kerja. Pegawai yang membutuhkan informasi tertentu harus mengetahui lokasi sumber atau melakukan pencarian manual pada beberapa dokumen.</p>
+    <p>Model bahasa besar dapat membantu menyusun jawaban dalam bahasa alami. Namun, model umum tidak selalu mengetahui kondisi organisasi terbaru dan dapat menghasilkan jawaban yang tampak meyakinkan tanpa bukti. Risiko tersebut menjadi lebih besar ketika pertanyaan berkaitan dengan struktur organisasi, pegawai, layanan, kinerja, atau data keuangan. Jawaban perlu merujuk pada dokumen resmi, menyebutkan periode data, dan mengakui ketika bukti belum tersedia.</p>
+    <p>Berdasarkan kebutuhan tersebut, dikembangkan DigiAsisten dengan bot bernama KOMI—singkatan dari Komdigi Intelligence. Sistem menerapkan pendekatan RAG agar model menerima konteks dari dokumen yang relevan sebelum menjawab. Komponen AI dijalankan secara lokal menggunakan Ollama sehingga prototipe dapat digunakan tanpa biaya API dan isi pertanyaan tidak perlu dikirim ke penyedia model cloud.</p>
+
+    <h2>1.2 Identifikasi Masalah</h2>
+    <ol>
+      <li>Informasi BBLSDM Komdigi Medan tersebar pada berbagai sumber dan format dokumen.</li>
+      <li>Pencarian manual dapat memerlukan waktu serta bergantung pada pengetahuan pengguna tentang lokasi dokumen.</li>
+      <li>AI umum dapat menjawab terlalu luas, menggunakan fakta yang tidak sesuai periode, atau tidak memperlihatkan sumber.</li>
+      <li>Dokumen internal memerlukan pengaturan akses serta larangan pengolahan data pribadi dan rahasia.</li>
+      <li>Sistem perlu berjalan dengan sumber daya yang tersedia dan tidak bergantung pada biaya API AI.</li>
+    </ol>
+
+    <h2>1.3 Rumusan Masalah</h2>
+    <ol>
+      <li>Bagaimana merancang asisten AI yang membantu pegawai menemukan informasi BBLSDM secara cepat dan bersumber?</li>
+      <li>Bagaimana membatasi jawaban agar tidak melenceng dari lingkup organisasi?</li>
+      <li>Bagaimana menerapkan autentikasi, role, klasifikasi dokumen, dan kontrol keamanan pada aplikasi internal?</li>
+      <li>Bagaimana menyediakan chat, suara, gambar, serta tampilan responsif menggunakan komponen yang dapat berjalan lokal?</li>
+    </ol>
+
+    <h2>1.4 Tujuan</h2>
+    <ul>
+      <li>Menghasilkan MVP DigiAsisten yang dapat menjawab berdasarkan dokumen resmi.</li>
+      <li>Menerapkan RAG, pencarian semantik, sitasi, dan respons tidak ditemukan yang jujur.</li>
+      <li>Menyediakan fitur chat, analisis gambar, dikte, percakapan suara, riwayat, dan administrasi.</li>
+      <li>Menerapkan akun pegawai/admin, registrasi undangan, pengaturan sandi, dan audit log.</li>
+      <li>Menguji fungsi utama pada desktop dan perangkat mobile.</li>
+    </ul>
+
+    <h2>1.5 Manfaat</h2>
+    <p>Bagi pegawai, sistem dapat mempercepat penemuan informasi dan dokumen rujukan. Bagi admin, sistem menyediakan tempat untuk mengelola sumber dan akses pengguna. Bagi organisasi, prototipe menjadi fondasi knowledge base yang dapat dikembangkan secara bertahap dengan tata kelola data yang lebih baik. Bagi penulis, proyek meningkatkan pengalaman dalam analisis kebutuhan, pengembangan full-stack, integrasi AI lokal, keamanan aplikasi, dan pengujian.</p>
+
+    <h2>1.6 Batasan Proyek</h2>
+    <ul>
+      <li>Sistem berfokus pada informasi BBLSDM/Komdigi dan menolak pertanyaan umum yang tidak relevan.</li>
+      <li>Jawaban bergantung pada dokumen yang telah diindeks; ketiadaan bukti tidak boleh diganti dengan tebakan.</li>
+      <li>Database akun bukan direktori kepegawaian lengkap. Direktori nama–jabatan–unit harus berasal dari data resmi yang disetujui.</li>
+      <li>PDF hasil scan belum menggunakan OCR.</li>
+      <li>Kinerja model lokal bergantung pada CPU, GPU, RAM, dan kondisi perangkat.</li>
+      <li>Web Speech API dapat bergantung pada browser atau layanan vendor perangkat sehingga data sensitif tidak boleh didiktekan.</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <h1>BAB II — Gambaran Umum dan Landasan Teori</h1>
+    <h2>2.1 Gambaran Umum Tempat Magang</h2>
+    <p>Balai Besar Pengembangan Sumber Daya Manusia Komunikasi dan Digital Medan merupakan unit yang berkaitan dengan pengembangan sumber daya manusia pada bidang komunikasi dan digital. Dalam pelaksanaan layanan dan kegiatan, organisasi menghasilkan serta menggunakan beragam informasi seperti profil, tugas dan fungsi, struktur, regulasi, standar pelayanan, berita, laporan kinerja, laporan tahunan, dan informasi pelatihan.</p>
+    <p>Laporan ini tidak merinci data internal yang belum mendapat persetujuan. Informasi organisasi yang cepat berubah harus diverifikasi kembali pada situs atau dokumen resmi saat laporan disahkan. Profil, struktur, dan uraian aktivitas magang dapat ditambahkan sesuai arahan pembimbing pada bagian berikut.</p>
+    <div class="callout"><strong>Tambahan yang perlu diisi:</strong> <span class="fill">[ISI SEJARAH SINGKAT, VISI/MISI, STRUKTUR UNIT TEMPAT MAGANG, DAN URAIAN PENEMPATAN ANDA BERDASARKAN DOKUMEN RESMI]</span></div>
+
+    <h2>2.2 Kecerdasan Buatan dan Model Bahasa</h2>
+    <p>Kecerdasan buatan merupakan bidang yang mempelajari sistem untuk melakukan tugas yang biasanya membutuhkan kemampuan kognitif manusia. Model bahasa besar mempelajari pola bahasa dari data pelatihan dan mampu menghasilkan teks berdasarkan masukan. Meskipun berguna untuk interaksi natural, model tidak otomatis mengetahui dokumen internal atau perubahan terbaru. Model juga dapat menghasilkan halusinasi, yaitu jawaban yang tidak didukung fakta.</p>
+
+    <h2>2.3 Retrieval-Augmented Generation</h2>
+    <p>RAG menggabungkan pencarian informasi dengan proses generasi jawaban. Dokumen dipecah menjadi potongan, diubah menjadi vektor embedding, lalu disimpan bersama metadata. Pertanyaan pengguna diubah menjadi embedding dan dibandingkan dengan potongan dokumen. Potongan yang relevan dimasukkan ke prompt sebagai konteks bagi model.</p>
+    <p>Pada DigiAsisten, RAG digunakan untuk menjaga jawaban tetap terkait sumber. Metadata akses memastikan potongan internal hanya digunakan oleh akun yang berhak. Jika skor bukti berada di bawah ambang, sistem mengembalikan status tidak ditemukan dan tidak meminta model mengarang jawaban.</p>
+
+    <h2>2.4 Embedding dan Pencarian Semantik</h2>
+    <p>Embedding merepresentasikan teks sebagai vektor angka. Teks yang maknanya berdekatan cenderung memiliki vektor yang berdekatan. Pencarian semantik membantu menemukan dokumen meskipun kata-kata pada pertanyaan tidak sama persis dengan dokumen, misalnya variasi singkatan atau susunan kalimat.</p>
+
+    <h2>2.5 Streaming</h2>
+    <p>Server-Sent Events (SSE) digunakan untuk mengirim bagian jawaban secara bertahap dari backend ke browser. Pengguna dapat melihat jawaban mulai muncul tanpa menunggu seluruh proses selesai. Pendekatan ini meningkatkan persepsi kecepatan, walaupun waktu total tetap bergantung pada model lokal.</p>
+
+    <h2>2.6 Autentikasi dan Otorisasi</h2>
+    <p>Autentikasi membuktikan identitas pengguna, sedangkan otorisasi menentukan tindakan yang diizinkan. DigiAsisten memiliki role <code>employee</code> dan <code>admin</code>. Registrasi tidak dibuka untuk publik; admin membuat kode undangan sekali pakai yang terikat pada email dan kedaluwarsa. Sandi disimpan dalam bentuk hash bcrypt dan sesi menggunakan cookie HttpOnly.</p>
+  </section>
+
+  <section class="page">
+    <h1>BAB III — Metodologi Pelaksanaan</h1>
+    <h2>3.1 Pendekatan Pengembangan</h2>
+    <p>Pengembangan dilakukan secara iteratif. Setiap tahap menghasilkan versi yang dapat diuji, kemudian temuan pengujian digunakan untuk memperbaiki fitur dan antarmuka. Pendekatan ini sesuai karena kebutuhan AI, kualitas dokumen, performa model lokal, dan pengalaman pengguna perlu divalidasi secara bertahap.</p>
+    <table>
+      <thead><tr><th>Tahap</th><th>Kegiatan</th><th>Luaran</th></tr></thead>
+      <tbody>
+        <tr><td>Analisis</td><td>Mengidentifikasi pengguna, masalah pencarian informasi, batas topik, dan kebutuhan keamanan.</td><td>PRD, aturan data, dan kriteria sukses.</td></tr>
+        <tr><td>Perancangan</td><td>Merancang arsitektur React–FastAPI–SQLite–Ollama, skema data, dan alur RAG.</td><td>Arsitektur dan rancangan modul.</td></tr>
+        <tr><td>Implementasi</td><td>Membangun autentikasi, chat, ingest dokumen, admin, suara, gambar, dan UI responsif.</td><td>MVP aplikasi lokal.</td></tr>
+        <tr><td>Pengumpulan data</td><td>Mengindeks sumber publik resmi dan mengelompokkan akses public/internal.</td><td>Knowledge base awal.</td></tr>
+        <tr><td>Pengujian</td><td>Menguji backend, alur end-to-end, batas topik, keamanan, dan responsif.</td><td>Hasil uji dan perbaikan.</td></tr>
+        <tr><td>Dokumentasi</td><td>Menyusun petunjuk, arsitektur, keamanan, sumber data, dan rencana tindak lanjut.</td><td>Dokumentasi serah terima.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3.2 Kebutuhan Fungsional</h2>
+    <table>
+      <thead><tr><th>Kode</th><th>Kebutuhan</th></tr></thead>
+      <tbody>
+        <tr><td>F-01</td><td>Pengguna dapat masuk menggunakan akun kantor yang aktif.</td></tr>
+        <tr><td>F-02</td><td>Pegawai dapat mengajukan pertanyaan dan menerima jawaban streaming beserta sumber.</td></tr>
+        <tr><td>F-03</td><td>Sistem menyimpan riwayat percakapan per akun.</td></tr>
+        <tr><td>F-04</td><td>Pengguna dapat melampirkan gambar yang sesuai format dan ukuran.</td></tr>
+        <tr><td>F-05</td><td>Dikte hanya mengisi kolom pesan, sedangkan mode percakapan suara menjalankan dialog berkelanjutan.</td></tr>
+        <tr><td>F-06</td><td>Admin dapat mengelola dokumen, undangan, akun, reset sandi, dan audit.</td></tr>
+        <tr><td>F-07</td><td>Pengguna dapat mengubah nama tampilan, sandi, dan mencabut sesi perangkat.</td></tr>
+        <tr><td>F-08</td><td>Guardrail menolak topik di luar lingkup dan permintaan data sensitif.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3.3 Kebutuhan Nonfungsional</h2>
+    <ul>
+      <li><strong>Keamanan:</strong> sandi di-hash, sesi HttpOnly, rate limit login, validasi origin/host, serta audit aktivitas penting.</li>
+      <li><strong>Kinerja:</strong> respons streaming, model teks berukuran lebih kecil, warm-up model, dan pembaruan UI per animation frame.</li>
+      <li><strong>Portabilitas:</strong> frontend responsif untuk desktop, tablet, Android, dan iOS modern.</li>
+      <li><strong>Keterlacakan:</strong> jawaban faktual menampilkan sitasi dan periode data bila tersedia.</li>
+      <li><strong>Biaya:</strong> komponen AI inti menggunakan model lokal tanpa biaya API per permintaan.</li>
+    </ul>
+
+    <h2>3.4 Perangkat dan Teknologi</h2>
+    <table>
+      <thead><tr><th>Lapisan</th><th>Teknologi</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>React 19, Vite 8, Tailwind CSS 4</td><td>UI chat, autentikasi, admin, pengaturan, suara, dan gambar.</td></tr>
+        <tr><td>Backend</td><td>Python, FastAPI, SQLAlchemy</td><td>API, autentikasi, RAG, ingest, audit, dan SSE.</td></tr>
+        <tr><td>AI teks</td><td>Ollama + Gemma 3 1B</td><td>Penyusunan jawaban teks dengan kebutuhan sumber daya lebih ringan.</td></tr>
+        <tr><td>AI gambar</td><td>Ollama + Gemma 3 4B</td><td>Analisis gambar yang dilampirkan pengguna.</td></tr>
+        <tr><td>Embedding</td><td>EmbeddingGemma</td><td>Pencarian semantik multilingual.</td></tr>
+        <tr><td>Data</td><td>SQLite</td><td>Akun, dokumen, chunk, percakapan, feedback, dan audit.</td></tr>
+        <tr><td>Pengujian</td><td>Pytest dan Playwright</td><td>Pengujian backend dan end-to-end browser.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page">
+    <h1>BAB IV — Perancangan dan Implementasi</h1>
+    <h2>4.1 Arsitektur Sistem</h2>
+    <div class="architecture">
+      <div class="box">Pegawai<br>/ Admin</div><div class="arrow">→</div>
+      <div class="box">React<br>+ Vite</div><div class="arrow">→</div>
+      <div class="box">FastAPI<br>+ SSE</div><div class="arrow">→</div>
+      <div class="box">Guardrail<br>+ RAG</div><div class="arrow">→</div>
+      <div class="box">SQLite<br>+ Ollama</div>
+    </div>
+    <p>Browser mengakses frontend dan mengirim permintaan ke FastAPI. Backend memverifikasi sesi, role, input, dan akses sumber. Modul guardrail menangani salam, permintaan terlarang, dan topik di luar lingkup. Modul RAG mencari potongan dokumen pada SQLite dan mengirim konteks ke model melalui Ollama. Jawaban dikirim kembali secara streaming dan disimpan bersama percakapan serta sitasi.</p>
+
+    <h2>4.2 Alur Pemrosesan Pertanyaan</h2>
+    <ol>
+      <li>Pengguna mengirim pertanyaan teks dan gambar opsional.</li>
+      <li>Backend memverifikasi sesi, status akun, role, ukuran, dan tipe input.</li>
+      <li>Guardrail mengklasifikasikan salam, pertanyaan dalam lingkup, di luar lingkup, atau permintaan sensitif.</li>
+      <li>Pertanyaan dan konteks percakapan diubah menjadi embedding.</li>
+      <li>Sistem mencari chunk dengan tingkat akses yang sesuai.</li>
+      <li>Jika bukti tidak cukup, sistem mengembalikan jawaban tidak ditemukan.</li>
+      <li>Jika bukti cukup, model menyusun jawaban hanya dari konteks yang diberikan.</li>
+      <li>Token jawaban dikirim melalui SSE, kemudian jawaban, sitasi, dan metadata disimpan.</li>
+    </ol>
+
+    <h2>4.3 Knowledge Base dan Ingest Dokumen</h2>
+    <p>Admin dapat memasukkan PDF digital, DOCX, XLSX, CSV, TXT, Markdown, atau URL HTTPS resmi. Proses ingest mengekstrak teks, membersihkan konten, memecahnya menjadi chunk, menghasilkan embedding, lalu menyimpan metadata sumber dan klasifikasi akses. Batas dokumen adalah 50 MB, sedangkan gambar chat maksimal 5 MB dengan format PNG, JPEG, atau WebP.</p>
+    <p>Per 6 Agustus 2026, indeks lokal berisi 16 dokumen aktif dan 90 potongan. Sumber mencakup profil, tugas dan fungsi, struktur, kontak, regulasi, standar pelayanan 2026, SKM, laporan kinerja dan tahunan 2025, serta informasi pelatihan. Tiga halaman Digitalent yang tidak menghasilkan teks cukup karena render JavaScript dilewati dan digantikan dengan sumber yang dapat diekstrak.</p>
+
+    <h2>4.4 Hak Akses</h2>
+    <table>
+      <thead><tr><th>Kemampuan</th><th>Pegawai</th><th>Admin</th></tr></thead>
+      <tbody>
+        <tr><td>Chat, gambar, suara, dan riwayat</td><td class="check">Ya</td><td class="check">Ya</td></tr>
+        <tr><td>Membaca sumber public/internal yang diizinkan</td><td class="check">Ya</td><td class="check">Ya</td></tr>
+        <tr><td>Upload, nonaktifkan, dan reindeks dokumen</td><td>Tidak</td><td class="check">Ya</td></tr>
+        <tr><td>Membuat/cabut undangan dan reset akun</td><td>Tidak</td><td class="check">Ya</td></tr>
+        <tr><td>Mengubah profil dan sandi sendiri</td><td class="check">Ya</td><td class="check">Ya</td></tr>
+        <tr><td>Melihat status model dan audit</td><td>Tidak</td><td class="check">Ya</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4.5 Autentikasi dan Keamanan</h2>
+    <p>Pendaftaran tidak dibuka secara bebas. Admin membuat kode undangan sekali pakai yang terikat pada email, disimpan sebagai hash, dan kedaluwarsa dalam 48 jam. Pegawai menentukan sandinya sendiri. Sandi minimal 12 karakter dengan huruf dan angka, kemudian di-hash menggunakan bcrypt. Perubahan/reset sandi menaikkan versi sesi sehingga token lama tidak dapat digunakan.</p>
+    <p>Kontrol tambahan mencakup pembatasan percobaan login per IP/email, cookie HttpOnly dengan SameSite, pemeriksaan akun aktif pada setiap permintaan, validasi CORS dan host, pembatasan ukuran/tipe berkas, URL ingest dari domain resmi, perlindungan terhadap instruksi di dalam dokumen, dan audit log tanpa menyimpan sandi atau token.</p>
+    <div class="callout danger"><strong>Larangan data:</strong> password, token, NIK, rekening, alamat pribadi, data kesehatan, daftar peserta, nilai individual, dan dokumen rahasia tidak boleh dimasukkan ke knowledge base.</div>
+
+    <h2>4.6 Guardrail dan Pencegahan Jawaban Melenceng</h2>
+    <p>KOMI dirancang sebagai asisten khusus BBLSDM, bukan chatbot pengetahuan umum. Pertanyaan seperti “apa rumus luas lingkaran?” ditolak secara singkat karena tidak berhubungan dengan pekerjaan atau layanan BBLSDM. Untuk fakta organisasi yang tidak memiliki bukti, sistem menyatakan informasi belum tersedia dan menyarankan penambahan dokumen resmi. Instruksi yang meminta model mengabaikan aturan, menampilkan rahasia, atau mengikuti perintah dari isi dokumen juga ditolak.</p>
+
+    <h2>4.7 Suara dan Analisis Gambar</h2>
+    <p>Fitur mikrofon dibagi menjadi dua. Dikte mengubah ucapan menjadi teks pada kolom pesan tanpa mengirim otomatis, sehingga pengguna masih dapat memeriksa hasilnya. Percakapan suara menjalankan siklus mendengarkan, mengirim pertanyaan, membacakan jawaban, dan kembali mendengarkan. Pembacaan jawaban dapat dijeda, dilanjutkan, atau dihentikan. Analisis gambar menggunakan model vision lokal dan tidak ditujukan untuk mengenali identitas seseorang dari wajah.</p>
+  </section>
+
+  <section class="page">
+    <h1>BAB V — Hasil dan Pembahasan</h1>
+    <h2>5.1 Hasil Antarmuka</h2>
+    <p>Antarmuka menggunakan identitas DigiAsisten dan BBLSDM Komdigi Medan dengan warna biru, cyan, kuning, dan merah sebagai aksen. Sidebar desktop dapat diciutkan, sedangkan pada mobile berubah menjadi drawer. Akun dan tombol keluar tetap berada di bagian bawah sidebar. Area chat memenuhi layar dan composer tetap mudah dijangkau.</p>
+    <figure><img src="../frontend/test-results/digiasisten-login.png" alt="Halaman login DigiAsisten"><figcaption>Gambar 5.1 — Halaman login portal pegawai DigiAsisten.</figcaption></figure>
+    <figure><img src="../frontend/test-results/digiasisten-chat.png" alt="Halaman chat DigiAsisten"><figcaption>Gambar 5.2 — Chat KOMI dengan penolakan pertanyaan di luar ruang lingkup.</figcaption></figure>
+    <div class="figure-two">
+      <figure><img src="../frontend/test-results/digiasisten-sidebar-collapsed.png" alt="Sidebar desktop diciutkan"><figcaption>Gambar 5.3 — Sidebar desktop dalam keadaan diciutkan.</figcaption></figure>
+      <figure><img src="../frontend/test-results/digiasisten-mobile.png" alt="Tampilan mobile"><figcaption>Gambar 5.4 — Tampilan awal pada perangkat mobile.</figcaption></figure>
+    </div>
+
+    <h2>5.2 Administrasi dan Pengaturan</h2>
+    <p>Admin memiliki halaman untuk mengelola sumber, akun pegawai, undangan, dan audit. Pengguna dapat memperbarui nama tampilan, mengganti sandi, melihat atau menyembunyikan input sandi, serta keluar dari seluruh perangkat. Database produksi awal berisi akun admin dan akun pegawai contoh; akun tersebut adalah data autentikasi, bukan direktori resmi seluruh pegawai.</p>
+    <figure><img src="../frontend/test-results/digiasisten-admin.png" alt="Halaman administrasi DigiAsisten"><figcaption>Gambar 5.5 — Halaman administrasi untuk pengelolaan dan audit.</figcaption></figure>
+    <figure><img src="../frontend/test-results/digiasisten-settings.png" alt="Halaman pengaturan DigiAsisten"><figcaption>Gambar 5.6 — Pengaturan profil, sandi, dan sesi perangkat.</figcaption></figure>
+
+    <h2>5.3 Mode Percakapan Suara</h2>
+    <p>Mode suara menggunakan tampilan penuh yang sederhana dan membedakan status mendengarkan, berpikir, berbicara, dijeda, serta gagal. Dikte pada composer tetap menjadi fungsi terpisah agar pengguna memahami bahwa dikte tidak sama dengan percakapan otomatis.</p>
+    <figure><img src="../frontend/test-results/digiasisten-voice-conversation.png" alt="Mode percakapan suara KOMI"><figcaption>Gambar 5.7 — Mode percakapan suara berkelanjutan dengan KOMI.</figcaption></figure>
+
+    <h2>5.4 Hasil Pengujian</h2>
+    <table>
+      <thead><tr><th>Jenis</th><th>Cakupan</th><th>Hasil</th></tr></thead>
+      <tbody>
+        <tr><td>Backend</td><td>Autentikasi, role, undangan, sandi, guardrail, ekstraksi, jawaban terverifikasi, dan evaluator.</td><td><span class="badge">24 lulus</span></td></tr>
+        <tr><td>End-to-end frontend</td><td>Chat/admin; registrasi/profil/sandi; responsif; dikte/percakapan/pause-resume.</td><td><span class="badge">4 skenario lulus</span></td></tr>
+        <tr><td>Build</td><td>Build produksi frontend menggunakan Vite.</td><td><span class="badge">Berhasil</span></td></tr>
+        <tr><td>Dependensi frontend</td><td>Audit paket npm terakhir pada proyek.</td><td><span class="badge">0 kerentanan</span></td></tr>
+        <tr><td>Responsif</td><td>Desktop, sidebar ciut, drawer mobile, lebar 360 px dan tablet 820 px.</td><td><span class="badge">Tidak overflow</span></td></tr>
+      </tbody>
+    </table>
+    <p>Pengujian otomatis membuktikan bahwa alur yang diperiksa berjalan sesuai harapan pada lingkungan uji. Hasil tersebut belum menggantikan uji penerimaan pengguna. Target berikutnya adalah menguji 20–30 pertanyaan nyata bersama minimal tiga pegawai dan satu admin serta mengevaluasi ketepatan jawaban dan kegunaan sumber.</p>
+
+    <h2>5.5 Manfaat yang Dicapai</h2>
+    <ul>
+      <li>Pengguna memperoleh satu antarmuka untuk menanyakan informasi dan membuka sumber.</li>
+      <li>Jawaban mulai tampil melalui streaming sehingga aplikasi terasa lebih responsif.</li>
+      <li>Guardrail mengurangi jawaban di luar tujuan aplikasi.</li>
+      <li>Model dan embedding lokal menghilangkan biaya API per permintaan.</li>
+      <li>Admin dapat mengelola dokumen dan pengguna tanpa mengubah kode.</li>
+      <li>Dokumentasi keamanan dan sumber data membantu proses serah terima.</li>
+    </ul>
+
+    <h2>5.6 Keterbatasan dan Evaluasi</h2>
+    <ol>
+      <li><strong>Kelengkapan data.</strong> Direktori pegawai terkini, data keuangan internal yang boleh dibaca, SOP aktif, dan FAQ nyata masih perlu disahkan serta dimasukkan.</li>
+      <li><strong>Performa lokal.</strong> Model dapat lambat pada komputer tanpa GPU yang sesuai. Model 1B dipilih untuk teks, sedangkan model 4B digunakan hanya saat analisis gambar.</li>
+      <li><strong>Dokumen scan.</strong> PDF berupa gambar belum diproses dengan OCR.</li>
+      <li><strong>Suara.</strong> Speech recognition tergantung dukungan browser dan dapat melibatkan vendor perangkat.</li>
+      <li><strong>Skala.</strong> SQLite sesuai untuk satu server kantor kecil, tetapi bukan pilihan akhir untuk banyak server dan akses serentak besar.</li>
+      <li><strong>Akurasi.</strong> Sitasi membantu verifikasi, tetapi pengguna tetap harus memeriksa dokumen resmi untuk keputusan penting.</li>
+    </ol>
+  </section>
+
+  <section class="page">
+    <h1>BAB VI — Penutup</h1>
+    <h2>6.1 Kesimpulan</h2>
+    <p>Proyek magang menghasilkan DigiAsisten — Tanya KOMI, sebuah MVP asisten AI internal berbasis RAG lokal untuk BBLSDM Komdigi Medan. Sistem menggabungkan React, FastAPI, SQLite, Ollama, Gemma 3, dan EmbeddingGemma untuk menyediakan chat streaming, sitasi, riwayat, analisis gambar, suara, serta administrasi pengguna dan dokumen tanpa biaya API AI.</p>
+    <p>Pembatasan ruang lingkup, respons tidak ditemukan, klasifikasi sumber, autentikasi undangan, role, hashing sandi, audit log, dan kontrol dokumen menjadi bagian penting dari solusi. Hasil pengujian otomatis menunjukkan fungsi utama yang diperiksa berjalan pada desktop dan mobile. Namun, MVP belum boleh dianggap sebagai sumber keputusan final atau sistem produksi penuh sebelum tata kelola data, uji pengguna, HTTPS intranet, backup, dan persetujuan operasional diselesaikan.</p>
+
+    <h2>6.2 Saran</h2>
+    <ol>
+      <li>Pimpinan menunjuk admin data dan menyetujui aturan klasifikasi serta pemilik setiap sumber.</li>
+      <li>Bagian terkait menyediakan direktori nama–jabatan–unit tanpa data pribadi berlebih, data keuangan yang diizinkan, SOP aktif, dan FAQ pegawai.</li>
+      <li>Dilakukan uji dengan minimal tiga pegawai dan satu admin memakai 20–30 pertanyaan nyata.</li>
+      <li>Aplikasi ditempatkan pada jaringan kantor melalui HTTPS satu-domain, dengan cookie secure dan backend tidak dibuka langsung.</li>
+      <li>Database serta dokumen sumber dicadangkan ke media terenkripsi dan prosedur pemulihan diuji.</li>
+      <li>Pengembangan berikutnya dapat menambahkan OCR lokal, speech-to-text lokal, dashboard pertanyaan tidak terjawab, dan reranker bila hasil evaluasi belum memenuhi target.</li>
+      <li>Migrasi PostgreSQL dan pgvector dilakukan hanya bila jumlah dokumen atau pengguna serentak telah melampaui kemampuan SQLite.</li>
+    </ol>
+
+    <div class="callout"><strong>Pesan utama:</strong> DigiAsisten bukan pengganti dokumen resmi. Sistem mempercepat penemuan informasi sambil menjaga agar pengguna dapat melihat dan memeriksa sumber jawaban.</div>
+  </section>
+
+  <section class="page">
+    <h1>Daftar Pustaka</h1>
+    <ol>
+      <li>Tim Proyek DigiAsisten. 2026. <em>Product Requirements Document DigiAsisten/KOMI</em>. Dokumen internal proyek, versi 5 Agustus 2026.</li>
+      <li>Tim Proyek DigiAsisten. 2026. <em>Arsitektur DigiAsisten</em>. Dokumen internal proyek.</li>
+      <li>Tim Proyek DigiAsisten. 2026. <em>Keamanan DigiAsisten</em>. Dokumen internal proyek.</li>
+      <li>Tim Proyek DigiAsisten. 2026. <em>Sumber Data DigiAsisten</em>. Dokumen internal proyek, diverifikasi 5 Agustus 2026.</li>
+      <li>BBLSDM Komdigi Medan. <em>Beranda, Tugas dan Fungsi, Struktur Organisasi, Kontak, serta Publikasi</em>. <a href="https://bpsdm.komdigi.go.id/upt/medan/">https://bpsdm.komdigi.go.id/upt/medan/</a>. Diakses 5 Agustus 2026.</li>
+      <li>Kementerian Komunikasi dan Digital RI. 2026. <em>Peraturan Menteri Komunikasi dan Digital Nomor 3 Tahun 2026</em>. <a href="https://jdih.komdigi.go.id/produk_hukum/view/id/997/">JDIH Komdigi</a>.</li>
+      <li>FastAPI. <em>FastAPI Documentation</em>. <a href="https://fastapi.tiangolo.com/">https://fastapi.tiangolo.com/</a>.</li>
+      <li>React. <em>React Documentation</em>. <a href="https://react.dev/">https://react.dev/</a>.</li>
+      <li>Ollama. <em>Ollama Documentation</em>. <a href="https://ollama.com/">https://ollama.com/</a>.</li>
+      <li>Google. <em>Gemma Model Documentation</em>. <a href="https://ai.google.dev/gemma">https://ai.google.dev/gemma</a>.</li>
+    </ol>
+    <p class="small">Sesuaikan format daftar pustaka dengan pedoman APA/IEEE/Harvard yang diwajibkan institusi pendidikan Anda.</p>
+  </section>
+
+  <section class="page">
+    <h1 class="appendix-title">Lampiran A — Skenario Demo Presentasi</h1>
+    <ol>
+      <li>Jalankan Ollama, backend, dan frontend sebelum presentasi; lakukan warm-up model.</li>
+      <li>Masuk memakai akun pegawai demo untuk menunjukkan bahwa aplikasi tidak terbuka untuk publik.</li>
+      <li>Tanyakan “Siapa Kepala BBLSDM Komdigi Medan berdasarkan sumber terbaru?” lalu buka sumber.</li>
+      <li>Tanyakan “Berapa jumlah pegawai berdasarkan Laporan Kinerja 2025?” dan jelaskan periode 31 Desember 2025.</li>
+      <li>Tanyakan “Apa rumus luas lingkaran?” untuk menunjukkan guardrail topik.</li>
+      <li>Unggah gambar logo atau kantor yang tidak memuat data pribadi dan minta KOMI menjelaskannya.</li>
+      <li>Tunjukkan bahwa ikon mikrofon merupakan dikte, sedangkan ikon gelombang membuka percakapan suara.</li>
+      <li>Masuk sebagai admin bila waktu memungkinkan; tampilkan tab dokumen, akun, undangan, dan audit tanpa membuka rahasia.</li>
+      <li>Tutup dengan penjelasan bahwa jawaban penting tetap harus diverifikasi melalui dokumen sumber.</li>
+    </ol>
+    <div class="callout warning"><strong>Rencana cadangan:</strong> simpan screenshot dan video singkat. Jangan menghabiskan waktu memperbaiki model atau mikrofon di depan penguji apabila demo langsung gagal.</div>
+
+    <h1 class="appendix-title" style="margin-top:28px">Lampiran B — Checklist Serah Terima</h1>
+    <ul>
+      <li>☐ Seluruh placeholder identitas pada laporan sudah diisi.</li>
+      <li>☐ Logo dan screenshot telah disetujui untuk dipakai dalam laporan.</li>
+      <li>☐ Password awal telah diganti dan tidak dicantumkan pada dokumen.</li>
+      <li>☐ Admin data serta klasifikasi sumber telah disetujui.</li>
+      <li>☐ Direktori pegawai dan data internal telah dibersihkan dari data sensitif.</li>
+      <li>☐ Uji penerimaan pengguna telah dilakukan dan dicatat.</li>
+      <li>☐ HTTPS intranet, backup, dan pemulihan telah diuji.</li>
+      <li>☐ Source code, dokumentasi, dan prosedur menjalankan sistem telah diserahkan.</li>
+    </ul>
+
+    <h1 class="appendix-title" style="margin-top:28px">Lampiran C — Struktur Proyek</h1>
+    <table>
+      <thead><tr><th>Lokasi</th><th>Isi</th></tr></thead>
+      <tbody>
+        <tr><td><code>frontend/</code></td><td>React, Vite, UI chat, sidebar, login/register, admin, pengaturan, dan pengujian Playwright.</td></tr>
+        <tr><td><code>backend/app/api/</code></td><td>Endpoint autentikasi, chat, dokumen, pengguna, admin, dan feedback.</td></tr>
+        <tr><td><code>backend/app/rag/</code></td><td>Retriever, guardrail, prompt builder, model lokal, dan jawaban terverifikasi.</td></tr>
+        <tr><td><code>backend/app/ingest/</code></td><td>Ekstraksi, chunking, embedding, dan sumber dokumen.</td></tr>
+        <tr><td><code>backend/data/</code></td><td>Database SQLite lokal dan keluaran evaluasi; tidak untuk dibagikan tanpa kontrol.</td></tr>
+        <tr><td><code>deploy/</code></td><td>Template reverse proxy HTTPS intranet.</td></tr>
+        <tr><td><code>*.md</code></td><td>PRD, arsitektur, keamanan, sumber data, produk, dan rencana tindakan.</td></tr>
+      </tbody>
+    </table>
+    <p class="footer-note">Draf laporan dibuat berdasarkan kondisi proyek DigiAsisten per 6 Agustus 2026. Perbarui fakta, hasil uji, dan status deployment jika ada perubahan sebelum penyerahan.</p>
+  </section>
+</body>
+</html>

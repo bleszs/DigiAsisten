@@ -1,0 +1,8 @@
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = [
+  "B008",   # Depends/File/Form pada default arg adalah pola FastAPI resmi
+  "BLE001", # ingest batch harus mengisolasi kegagalan satu sumber
+]
